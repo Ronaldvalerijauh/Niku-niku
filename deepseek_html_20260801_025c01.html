@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Niku Surprise 💖</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0617 0%, #2c122c 50%, #5e234a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Elements */
+        .ambient-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .ambient-bg span {
+            position: absolute;
+            display: block;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 25px;
+            animation: floatUp 18s infinite linear;
+            bottom: -100px;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            min-height: 550px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 35px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            color: #fff;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- PAGES --- */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            letter-spacing: 1px;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 5px; }
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.8rem; margin-bottom: 5px; }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .subtext { font-size: 0.9rem; opacity: 0.7; margin-top: -5px; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c122c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+            margin: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.6);
+        }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: scale(0.95); }
+
+        /* Secondary Buttons */
+        .btn-choice {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.4);
+            color: #fff;
+            box-shadow: none;
+            padding: 12px 25px;
+            min-width: 100px;
+            flex: 1;
+        }
+        .btn-choice:hover:not(:disabled) {
+            background: #fff;
+            color: #2c122c;
+            border-color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-retry {
+            background: transparent;
+            border: 2px solid #ff9a9e;
+            color: #ff9a9e;
+            box-shadow: none;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+        }
+        .btn-retry:hover { background: #ff9a9e; color: #fff; }
+
+        .options-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            margin: 10px 0;
+        }
+        .options-group.vertical { flex-direction: column; align-items: center; }
+        .options-group.vertical .btn-choice { width: 80%; max-width: 250px; }
+
+        /* --- NINI GAME --- */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 280px;
+            margin: 10px 0;
+        }
+        .game-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 20px 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .game-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+        .game-btn.correct { background: #4caf50; border-color: #4caf50; transform: scale(1.1); }
+        .game-btn.wrong { background: #f44336; border-color: #f44336; animation: shake 0.5s; }
+        .game-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* --- IMAGES --- */
+        .photo-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 10px 0;
+            width: 100%;
+        }
+        .photo-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            border: 3px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+            width: 100%;
+        }
+        .photo-card:hover { transform: scale(1.02); }
+        .photo-card img { width: 100%; height: auto; display: block; }
+
+        /* --- THE LOVE LETTER --- */
+        .letter-container {
+            position: relative;
+            width: 100%;
+            margin: 15px 0;
+            padding: 5px;
+        }
+
+        .love-letter {
+            background: #fcf3e8;
+            background-image: radial-gradient(#e6d5c3 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: left;
+            color: #2c122c;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #dcc7b0;
+            position: relative;
+            transition: transform 0.3s ease;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .love-letter::-webkit-scrollbar { width: 6px; }
+        .love-letter::-webkit-scrollbar-track { background: #e6d5c3; border-radius: 10px; }
+        .love-letter::-webkit-scrollbar-thumb { background: #5e234a; border-radius: 10px; }
+
+        .love-letter p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #3d153b;
+            font-weight: 500;
+        }
+
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: rgba(0,0,0,0.03);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-radius: 10px 10px 0 0;
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            position: absolute;
+            bottom: -20px;
+            right: -15px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #c0392b, #922b21);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            border: 2px solid #7a241d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(-15deg);
+            z-index: 10;
+        }
+        .wax-seal::after {
+            content: '❤️';
+            font-size: 24px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 480px) {
+            .container { padding: 20px; width: 95%; min-height: 450px; }
+            h1 { font-size: 2.5rem; }
+            .game-grid { max-width: 220px; gap: 10px; }
+            .game-btn { font-size: 1.5rem; padding: 15px 0; }
+            .love-letter p { font-size: 1rem; }
+            .love-letter { padding: 20px; max-height: 200px; }
+            .wax-seal { width: 45px; height: 45px; right: -10px; bottom: -15px; }
+            .wax-seal::after { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg" id="ambientContainer"></div>
+
+    <div class="container" id="appContainer">
+        
+        <!-- PAGE 1: THE SURPRISE DOOR -->
+        <div class="page active" id="page1">
+            <h1>Hey My Niku 🌸</h1>
+            <p style="font-size: 1.2rem; opacity: 0.8;">Are you ready for a little adventure?</p>
+            <button class="btn" onclick="goToPage(2)">✨ Open The Surprise ✨</button>
+        </div>
+
+        <!-- PAGE 2: SONG CHOICE -->
+        <div class="page" id="page2">
+            <h2>What's Your Favorite Song Right Now?</h2>
+            <p>I love hearing what you're vibing to 🎵</p>
+            <div class="options-group vertical">
+                <button class="btn btn-choice" onclick="goToPage(3)">Love Maybe 💕</button>
+                <button class="btn btn-choice" onclick="goToPage(3)">Maybe Love 🥰</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: ARTIST CHOICE -->
+        <div class="page" id="page3">
+            <h2>My Beautiful Girl ✨</h2>
+            <p>Which one is calling your name today?</p>
+            <div class="options-group">
+                <button class="btn btn-choice" onclick="goToPage(4)">BTS 💜</button>
+                <button class="btn btn-choice" onclick="goToPage(4)">Nash 🎵</button>
+            </div>
+        </div>
+
+        <!-- PAGE 4: MOVIE NIGHT CHOICE -->
+        <div class="page" id="page4">
+            <h2>Date Night Movie 🎬</h2>
+            <p>If we cuddled up for a movie, what are we watching?</p>
+            <div class="options-group vertical">
+                <button class="btn btn-choice" onclick="goToPage(5)">Rom-Com 🥰</button>
+                <button class="btn btn-choice" onclick="goToPage(5)">Anime Adventure ⚔️</button>
+            </div>
+        </div>
+
+        <!-- PAGE 5: FLOWER CHOICE -->
+        <div class="page" id="page5">
+            <h2>Which Flower Reminds You Of Me? 🌷</h2>
+            <div class="options-group">
+                <button class="btn btn-choice" onclick="goToPage(6)">Tulips 🌷</button>
+                <button class="btn btn-choice" onclick="goToPage(6)">Lotus 🪷</button>
+                <button class="btn btn-choice" onclick="goToPage(6)">Sunflower 🌻</button>
+            </div>
+        </div>
+
+        <!-- PAGE 6: NINI GAME -->
+        <div class="page" id="page6">
+            <h2>✨ The Nini Lucky Game ✨</h2>
+            <p class="subtext">Pick a number. If you find the lucky Nini number, you win!</p>
+            
+            <div class="game-grid" id="gameBoard">
+                <button class="game-btn" onclick="playGame(1, this)">1</button>
+                <button class="game-btn" onclick="playGame(2, this)">2</button>
+                <button class="game-btn" onclick="playGame(3, this)">3</button>
+                <button class="game-btn" onclick="playGame(4, this)">4</button>
+                <button class="game-btn" onclick="playGame(5, this)">5</button>
+                <button class="game-btn" onclick="playGame(6, this)">6</button>
+                <button class="game-btn" onclick="playGame(7, this)">7</button>
+                <button class="game-btn" onclick="playGame(8, this)">8</button>
+                <button class="game-btn" onclick="playGame(9, this)">9</button>
+            </div>
+            
+            <div id="gameFeedback" style="min-height: 30px; font-weight: bold; margin: 5px 0;">
+                <p style="opacity: 0.7; font-size: 0.9rem;">Find the lucky number 4 💖</p>
+            </div>
+
+            <button class="btn btn-retry" id="gameResetBtn" style="display: none;" onclick="resetGame()">🔄 Try Again</button>
+        </div>
+
+        <!-- PAGE 7: FINAL LOVE LETTER (WITH YOUR PICTURES) -->
+        <div class="page" id="page7">
+            <h3>My Lovely Princess 💕</h3>
+            
+            <!-- YOUR 3 PHOTOS ARE NOW EMBEDDED HERE -->
+            <div class="photo-grid">
+                
+                <!-- Image 1: Restaurant -->
+                <div class="photo-card">
+                    <img src="https://kommodo.ai/i/ZJePIZL7eOaIWVPct8Nz" alt="Us at the restaurant">
+                </div>
+                
+                <!-- Image 2: Niku Selfie -->
+                <div class="photo-card">
+                    <img src="https://kommodo.ai/i/6D70LHLvX9af40zyGVcG" alt="Niku Selfie">
+                </div>
+                
+                <!-- Image 3: Outdoors -->
+                <div class="photo-card">
+                    <img src="https://kommodo.ai/i/f9368TCNZZ51a9nCuBl3" alt="Us Outdoors">
+                </div>
+                
+            </div>
+
+            <!-- The Love Letter -->
+            <div class="letter-container">
+                <div class="love-letter">
+                    <p>
+                        My lovely lovely princess, my sweet Niku 💕✨<br><br>
+                        I'm really sorry if it feels like I didn't do much for you today 💖💌. You deserve the biggest celebrations, the sweetest surprises, and every little thing that could make you smile, and I'm sorry if I couldn't give you everything I wanted to 🌸🦋. But please, never doubt my love, because no matter what I do or don't do, my heart has always belonged only to you 🫂❤️.<br><br>
+                        Every day I try to love you with honesty, loyalty, and all the care I have, even if sometimes I can't express it the way I wish I could 💕. You mean more to me than any gift or any special day could ever explain, and I hope you know that my love for you is real in every heartbeat and every prayer 🌷💖.<br><br>
+                        I promise I'll keep trying to become a better boyfriend for you, keep making you smile, and keep creating beautiful memories with you, because loving you is the most important part of my life 💫. I love you so so much my baby, today, tomorrow, and forever ✨.
+                    </p>
+                </div>
+                <div class="wax-seal"></div>
+            </div>
+            <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 5px;">You are my everything, Niku.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Background Hearts ---
+        const bgContainer = document.getElementById('ambientContainer');
+        const symbols = ['♥', '❤', '💕', '✨'];
+        for (let i = 0; i < 25; i++) {
+            const span = document.createElement('span');
+            span.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            span.style.left = Math.random() * 100 + '%';
+            span.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            span.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            span.style.animationDelay = (Math.random() * 15) + 's';
+            bgContainer.appendChild(span);
+        }
+
+        // --- Navigation ---
+        function goToPage(id) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page' + id);
+            if(target) {
+                target.classList.add('active');
+                if(id === 7) createConfetti();
+            }
+        }
+
+        // --- Nini Game Logic (Lucky Number 4) ---
+        const LUCKY_NUMBER = 4;
+        let gameFinished = false;
+
+        function playGame(number, btnElement) {
+            if(gameFinished) return;
+
+            const feedback = document.getElementById('gameFeedback');
+            const allBtns = document.querySelectorAll('.game-btn');
+            const resetBtn = document.getElementById('gameResetBtn');
+
+            allBtns.forEach(b => b.disabled = true);
+
+            if(number === LUCKY_NUMBER) {
+                btnElement.classList.add('correct');
+                feedback.innerHTML = "<p style='color: #4caf50; font-size: 1.2rem;'>🎉 YOU FOUND IT! You really are my lucky charm, Niku! 💖</p>";
+                gameFinished = true;
+                resetBtn.style.display = 'none';
+                
+                setTimeout(() => {
+                    goToPage(7);
+                }, 1500);
+            } else {
+                btnElement.classList.add('wrong');
+                feedback.innerHTML = `<p style='color: #f44336;'>Oops! ${number} isn't the lucky number. Try again, my love! 💔</p>`;
+                resetBtn.style.display = 'inline-block';
+            }
+        }
+
+        function resetGame() {
+            const allBtns = document.querySelectorAll('.game-btn');
+            const feedback = document.getElementById('gameFeedback');
+            const resetBtn = document.getElementById('gameResetBtn');
+
+            allBtns.forEach(b => {
+                b.disabled = false;
+                b.classList.remove('correct', 'wrong');
+            });
+            feedback.innerHTML = "<p style='opacity: 0.7; font-size: 0.9rem;'>Find the lucky number 4 💖</p>";
+            resetBtn.style.display = 'none';
+            gameFinished = false;
+        }
+
+        // --- Confetti Burst ---
+        function createConfetti() {
+            const colors = ['#ff9a9e', '#fecfef', '#ff6b6b', '#ffa5b9', '#fff'];
+            for(let i=0; i<50; i++) {
+                const dot = document.createElement('div');
+                dot.style.position = 'fixed';
+                dot.style.width = '10px';
+                dot.style.height = '10px';
+                dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                dot.style.borderRadius = '50%';
+                dot.style.left = '50%';
+                dot.style.top = '50%';
+                dot.style.pointerEvents = 'none';
+                dot.style.zIndex = '999';
+                dot.style.boxShadow = '0 0 10px rgba(255,255,255,0.5)';
+                
+                const angle = Math.random() * 360;
+                const velocity = 150 + Math.random() * 200;
+                const x = Math.cos(angle) * velocity;
+                const y = Math.sin(angle) * velocity;
+
+                document.body.appendChild(dot);
+                dot.animate([
+                    { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(1.5)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0, 0.5, 0.5, 1)'
+                }).onfinish = () => dot.remove();
+            }
+        }
+    </script>
+</body>
+</html>
